@@ -10,7 +10,6 @@ You can expect an acknowledgement within 72 hours and a fix or a mitigation plan
 ## Scope
 
 - The application binary (`Naghma.exe`) and its update mechanism.
-- The license key verification (offline HMAC).
 - Anything that could execute code from untrusted input (URLs, playlist files, M3U export).
 
 ## Not in scope

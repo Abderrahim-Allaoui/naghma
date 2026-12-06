@@ -48,22 +48,8 @@ If `ffmpeg.exe` is already on the user's `PATH`, Naghma uses it and skips the 10
 `Directory.Build.props` holds `<Version>`. Bump it, update `CHANGELOG.md`, tag `vX.Y.Z`.
 The GitHub Actions workflow builds the ZIP and attaches it to the release.
 
-## License keys (Pro)
+## Licence keys: none (removed in 0.1.3)
 
-Pro keys are offline **ECDSA P-256** signatures. Only the public key ships inside the app,
-so a key cannot be forged even if the binary is decompiled.
-
-```
-NAGHMA-<base64url(payload)>.<base64url(signature)>
-payload = {"e":"buyer@mail.com","t":1735689600,"p":"pro"}
-```
-
-Issue a key with the private tool (never committed, `private/` is git-ignored):
-
-```powershell
-dotnet run --project private/LicenseTool -- keygen            # once, prints the public key
-dotnet run --project private/LicenseTool -- issue buyer@mail  # one key per sale
-```
-
-Paste the printed public key into `src/Naghma/Core/License.cs` (`PublicKeySpki`). Verification
-is fully offline: no server call, no expiry, works forever.
+Naghma has no key system since v0.1.3 — every feature ships unlocked. The old ECDSA
+P-256 tooling (`private/issue-key.ps1`, `private/LicenseTool`, git-ignored) only exists
+for installs activated before December 2026; nothing in the app verifies keys anymore.
