@@ -45,7 +45,4 @@ dependencies {
     // yt-dlp + ffmpeg packaged for Android (Seal's maintained fork)
     implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
     implementation 'io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1'
-
-    // ads
-    implementation 'com.google.android.gms:play-services-ads:25.5.0'
 }

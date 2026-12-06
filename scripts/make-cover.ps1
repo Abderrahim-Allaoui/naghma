@@ -131,7 +131,7 @@ $h = Draw-Screenshot $g (Join-Path $assets 'screenshot-download.png') 528 92 812
 
 $fFoot = New-Font 'Segoe UI' 16
 $bDim = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 120, 120, 136))
-$g.DrawString('Free core. Pro $6 once.', $fFoot, $bDim, 78, 486)
+$g.DrawString('Completely free — every feature included.', $fFoot, $bDim, 78, 486)
 $g.DrawString('No account, no telemetry.', $fFoot, $bDim, 78, 512)
 
 $fUrl = New-Font 'Segoe UI' 14
@@ -196,7 +196,7 @@ $fLine = New-Font 'Segoe UI' 28
 $bAccent = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 196, 181, 253))
 New-CenteredString $g 'github.com/Abderrahim-Allaoui/naghma' $fLine $bAccent 330 1280
 $fSmall = New-Font 'Segoe UI' 22
-New-CenteredString $g 'Pro is $6 once - unlimited batch, playlists, 4K, auto-organizing.' $fSmall $bMuted 400 1280
+New-CenteredString $g 'Unlimited batch, playlists, 4K, auto-organizing — all included.' $fSmall $bMuted 400 1280
 $out = Join-Path $assets 'card-outro.png'
 $c.Bitmap.Save($out, [System.Drawing.Imaging.ImageFormat]::Png)
 $g.Dispose(); $c.Bitmap.Dispose()

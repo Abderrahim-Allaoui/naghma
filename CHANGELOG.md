@@ -8,6 +8,25 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 ### Added
 - Repository structure, CI, i18n scaffolding.
 
+## [0.1.3] - 2026-12-06
+
+### Changed
+- **Naghma is now 100% free** — every former Pro feature (batch queue, playlists,
+  1080p/4K, auto-organize, duplicate detection) is included for everyone.
+- Removed the licence key system from the desktop app (`License.cs`, the Settings
+  license field, the activation flow and all Pro gates).
+- Removed the ad banner from the desktop app and all AdMob ads (banner + rewarded)
+  from the Android app; the Play Services Ads dependency and app-id meta-data are gone.
+- Landing page: the pricing section is now a single $0 download card, the buy button
+  points at GitHub Releases, and the key-related FAQ entries were replaced.
+- README: "Free vs Pro" table replaced by the full included feature list; license
+  section states MIT.
+- Demo cards / cover copy: no more price mention.
+
+### Removed
+- Gumroad product `gumroad.com/l/naghma-pro` is unpublished; no sales channel needed.
+- Android `BUY_URL` and the "watch an ad / buy key" Pro card.
+
 ## [0.1.2] - 2026-11-10
 
 ### Added

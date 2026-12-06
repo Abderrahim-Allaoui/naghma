@@ -51,26 +51,12 @@
   "err.engine": "The engine is not ready yet. Check your connection and try again.",
   "err.title": "Naghma",
 
-  "pro.title": "Naghma Pro",
-  "pro.body": "Pro unlocks the batch queue, playlists and albums, 1080p/4K video, automatic Artist/Album folders and duplicate detection.\n\nOne payment. Works offline. Lifetime.",
-  "pro.button": "Unlock Pro — $6",
-  "pro.later": "Not now",
-  "pro.locked": "Pro",
-  "pro.thanks": "Thank you! Naghma Pro is now active.",
-
-  "ads.body": "Naghma Pro: batch queue, playlists, 4K, no ads — $6 once.",
-  "ads.cta": "Get Pro →",
-
   "set.language": "Language",
-  "set.organize": "Organize as Artist/Album/01 - Title (Pro)",
+  "set.organize": "Organize as Artist/Album/01 - Title",
   "set.dedupe": "Skip files already in the library",
   "set.theme": "Dark theme",
-  "set.license": "License key",
-  "set.activate": "Activate",
   "set.about": "About",
   "set.about.body": "Naghma {0}\nPortable build — no installer, no registry keys.\n\nEngine: yt-dlp + FFmpeg, running locally.\nNaghma does not host or distribute any media.",
-  "set.activated": "Pro activated for {0}",
-  "set.badkey": "This key is not valid.",
 
   "dlg.folder": "Choose output folder",
   "dlg.on": "on",

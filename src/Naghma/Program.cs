@@ -19,7 +19,6 @@ internal static class Program
 
         var settings = AppSettings.Load();
         Loc.Load(settings.Language);
-        License.Init(settings.LicenseKey);
 
         var form = new MainForm(settings);
 

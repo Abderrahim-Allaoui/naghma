@@ -35,13 +35,6 @@ public sealed class MainForm : Form
     private readonly ProgressBar _progress = new();
     private readonly RichTextBox _log = new();
 
-    // ad banner (free users only; hidden when Pro is active)
-    private readonly Panel _ads = new();
-    private readonly Label _adsTag = new();
-    private readonly Label _adsBody = new();
-    private readonly LinkLabel _adsLink = new();
-    private const int AdsHeight = 80;
-
     // sites tab
     private readonly TextBox _filter = new();
     private readonly Label _countLabel = new();
@@ -56,10 +49,7 @@ public sealed class MainForm : Form
     private readonly CheckBox _organize = new();
     private readonly CheckBox _dedupe = new();
     private readonly CheckBox _dark = new();
-    private readonly TextBox _license = new();
-    private readonly Button _activate = new();
     private readonly Label _about = new();
-    private readonly Label _licenseState = new();
 
     private readonly StatusStrip _status = new();
     private readonly ToolStripStatusLabel _statusLabel = new();
@@ -74,7 +64,6 @@ public sealed class MainForm : Form
     private readonly Label _outputLabel = new();
     private readonly Label _filterLabel = new();
     private readonly Label _languageLabel = new();
-    private readonly Label _licenseLabel = new();
 
     public MainForm(AppSettings settings)
     {
@@ -150,7 +139,6 @@ public sealed class MainForm : Form
             Loc.T("fmt.video"), Loc.T("fmt.1080"), Loc.T("fmt.720"), Loc.T("fmt.2160"),
         });
         _currentType = Math.Clamp(_settings.TypeIndex, 0, 7);
-        if (!License.IsPro && (_currentType == 5 || _currentType == 7)) _currentType = 0;
         _format.SelectedIndex = _currentType;
 
         _output.ReadOnly = true;
@@ -162,7 +150,6 @@ public sealed class MainForm : Form
         _stop.Enabled = false;
 
         _playlist.Text = Loc.T("chk.playlist");
-        _playlist.Enabled = true; // Pro gate is enforced on click (better upsell than greyed out)
 
         _resultLabel.Text = Loc.T("lbl.result");
         _resultIndex.Minimum = 1;
@@ -178,34 +165,10 @@ public sealed class MainForm : Form
         _log.Font = new Font("Consolas", 9f);
         _log.ScrollBars = RichTextBoxScrollBars.Vertical;
 
-        // ad banner (free users only)
-        _ads.BorderStyle = BorderStyle.FixedSingle;
-        _ads.Padding = new Padding(10);
-        _adsTag.Text = "Advertisement";
-        _adsTag.Font = new Font("Segoe UI", 7.5f);
-        _adsTag.ForeColor = Theme.Muted;
-        _adsBody.Text = Loc.T("ads.body");
-        _adsBody.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
-        _adsLink.Text = Loc.T("ads.cta");
-        _adsLink.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
-        _adsLink.LinkColor = Theme.Accent;
-        _adsLink.ActiveLinkColor = Theme.Accent;
-        _adsLink.LinkBehavior = LinkBehavior.HoverUnderline;
-        _adsLink.Click += (_, _) =>
-        {
-            var url = _settings.ProUrl;
-            if (!string.IsNullOrWhiteSpace(url))
-            {
-                try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); } catch { }
-            }
-        };
-
-        _ads.Controls.AddRange(new Control[] { _adsTag, _adsBody, _adsLink });
-
         _tabDownload.Controls.AddRange(new Control[]
         {
             _inputLabel, _input, _formatLabel, _format, _outputLabel, _output, _browse,
-            _playlist, _resultLabel, _resultIndex, _download, _stop, _open, _update, _progress, _log, _ads,
+            _playlist, _resultLabel, _resultIndex, _download, _stop, _open, _update, _progress, _log,
         });
 
         _inputLabel.Text = Loc.T("lbl.input");
@@ -251,7 +214,6 @@ public sealed class MainForm : Form
 
         _organize.Text = Loc.T("set.organize");
         _organize.Checked = _settings.Organize;
-        _organize.Enabled = true; // Pro gate is enforced on click
 
         _dedupe.Text = Loc.T("set.dedupe");
         _dedupe.Checked = _settings.Dedupe;
@@ -259,21 +221,11 @@ public sealed class MainForm : Form
         _dark.Text = Loc.T("set.theme");
         _dark.Checked = _settings.DarkTheme;
 
-        _licenseLabel.Text = Loc.T("set.license");
-        _license.Text = _settings.LicenseKey;
-        _activate.Text = Loc.T("set.activate");
-
-        _licenseState.Text = License.IsPro
-            ? Loc.T("set.activated", License.Email)
-            : "Free";
-        _licenseState.ForeColor = License.IsPro ? Color.SeaGreen : Theme.Muted;
-
         _about.Text = Loc.T("set.about.body", Application.ProductVersion);
 
         _tabSettings.Controls.AddRange(new Control[]
         {
-            _languageLabel, _language, _dark, _organize, _dedupe,
-            _licenseLabel, _license, _activate, _licenseState, _about,
+            _languageLabel, _language, _dark, _organize, _dedupe, _about,
         });
 
         _languageLabel.Text = Loc.T("set.language");
@@ -307,8 +259,6 @@ public sealed class MainForm : Form
         _organize.Text = Loc.T("set.organize");
         _dedupe.Text = Loc.T("set.dedupe");
         _dark.Text = Loc.T("set.theme");
-        _licenseLabel.Text = Loc.T("set.license");
-        _activate.Text = Loc.T("set.activate");
         _about.Text = Loc.T("set.about.body", Application.ProductVersion);
     }
 
@@ -346,26 +296,7 @@ public sealed class MainForm : Form
         _browse.Click += (_, _) => BrowseOutput();
         _update.Click += async (_, _) => await UpdateEngineAsync();
 
-        _playlist.CheckedChanged += (_, _) =>
-        {
-            if (_playlist.Checked && !License.IsPro)
-            {
-                _playlist.Checked = false;
-                ShowPro();
-            }
-        };
-
-        _format.SelectedIndexChanged += (_, _) =>
-        {
-            var idx = _format.SelectedIndex;
-            if (!License.IsPro && (idx == 5 || idx == 7))
-            {
-                _format.SelectedIndex = Math.Max(0, _currentType);
-                ShowPro();
-                return;
-            }
-            _currentType = idx;
-        };
+        _format.SelectedIndexChanged += (_, _) => _currentType = _format.SelectedIndex;
 
         _filter.TextChanged += (_, _) => ApplyFilter();
         _popular.DoubleClick += (_, _) =>
@@ -417,20 +348,9 @@ public sealed class MainForm : Form
             Invalidate(true);
         };
 
-        _organize.CheckedChanged += (_, _) =>
-        {
-            if (_organize.Checked && !License.IsPro)
-            {
-                _organize.Checked = false;
-                ShowPro();
-                return;
-            }
-            _settings.Organize = _organize.Checked;
-        };
+        _organize.CheckedChanged += (_, _) => _settings.Organize = _organize.Checked;
 
         _dedupe.CheckedChanged += (_, _) => _settings.Dedupe = _dedupe.Checked;
-
-        _activate.Click += (_, _) => ActivateLicense();
     }
 
     // ---------------------------------------------------------------- layout
@@ -459,22 +379,8 @@ public sealed class MainForm : Form
         _open.SetBounds(pad + 576, 176, 140, 30);
         _update.SetBounds(w - pad - 150, 176, 150, 30);
 
-        var adsShow = !License.IsPro;
-        _ads.Visible = adsShow;
-        var adsArea = adsShow ? AdsHeight + pad : 0;
-
         _progress.SetBounds(pad, 218, Math.Max(200, w - 2 * pad), 12);
-        _log.SetBounds(pad, 240, Math.Max(200, w - 2 * pad), Math.Max(80, h - 252 - adsArea));
-
-        // ad banner inside the panel's client area
-        if (adsShow)
-        {
-            _ads.SetBounds(pad, h - AdsHeight - pad, Math.Max(200, w - 2 * pad), AdsHeight);
-            var aw = _ads.Width - 2 * _ads.Padding.Left;
-            _adsTag.SetBounds(0, 8, Math.Min(130, aw), 14);
-            _adsBody.SetBounds(0, 26, aw, 30);
-            _adsLink.SetBounds(Math.Max(0, aw - 150), 52, 140, 22);
-        }
+        _log.SetBounds(pad, 240, Math.Max(200, w - 2 * pad), Math.Max(80, h - 252));
 
         // sites
         var sw = _tabSites.ClientSize.Width;
@@ -496,11 +402,7 @@ public sealed class MainForm : Form
         _dark.SetBounds(pad, 52, 220, 24);
         _organize.SetBounds(pad, 80, gw - 2 * pad, 24);
         _dedupe.SetBounds(pad, 106, gw - 2 * pad, 24);
-        _licenseLabel.SetBounds(pad, 144, 120, 20);
-        _license.SetBounds(pad, 164, Math.Max(160, gw - 2 * pad - 110), 26);
-        _activate.SetBounds(gw - pad - 100, 163, 100, 28);
-        _licenseState.SetBounds(pad, 196, gw - 2 * pad, 20);
-        _about.SetBounds(pad, 224, gw - 2 * pad, Math.Max(80, _tabSettings.ClientSize.Height - 236));
+        _about.SetBounds(pad, 144, gw - 2 * pad, Math.Max(80, _tabSettings.ClientSize.Height - 156));
     }
 
     // ---------------------------------------------------------------- engine
@@ -577,14 +479,6 @@ public sealed class MainForm : Form
             _input.Focus();
             return;
         }
-
-        if (!License.IsPro && lines.Count > 1)
-        {
-            ShowPro();
-            return;
-        }
-
-        if (_playlist.Checked && !License.IsPro) { ShowPro(); return; }
 
         if (!ToolManager.Ready)
         {
@@ -758,48 +652,6 @@ public sealed class MainForm : Form
         {
             Directory.CreateDirectory(_settings.OutputDir);
             Process.Start(new ProcessStartInfo("explorer.exe", $"\"{_settings.OutputDir}\"") { UseShellExecute = true });
-        }
-        catch (Exception ex)
-        {
-            Log(ex.Message, Theme.Error);
-        }
-    }
-
-    private void ActivateLicense()
-    {
-        var key = _license.Text.Trim();
-        License.Init(key);
-
-        if (License.IsPro)
-        {
-            _settings.LicenseKey = key;
-            _settings.Save();
-            _licenseState.Text = Loc.T("set.activated", License.Email);
-            _licenseState.ForeColor = Color.SeaGreen;
-            _playlist.Enabled = true;
-            _organize.Enabled = true;
-            SetStatus(Loc.T("pro.thanks"));
-            LayoutAll();
-        }
-        else
-        {
-            _licenseState.Text = Loc.T("set.badkey");
-            _licenseState.ForeColor = Theme.Error;
-        }
-    }
-
-    private void ShowPro()
-    {
-        var text = Loc.T("pro.body") + Environment.NewLine + Environment.NewLine + Loc.T("pro.button");
-
-        var answer = MessageBox.Show(this, text, Loc.T("pro.title"),
-            MessageBoxButtons.YesNo, MessageBoxIcon.Information);
-
-        if (answer != DialogResult.Yes || string.IsNullOrWhiteSpace(_settings.ProUrl)) return;
-
-        try
-        {
-            Process.Start(new ProcessStartInfo(_settings.ProUrl) { UseShellExecute = true });
         }
         catch (Exception ex)
         {

@@ -5,7 +5,7 @@ Everything below is written to be pasted as-is. The asset for every channel is
 
 Landing page: https://abderrahim-allaoui.github.io/naghma/
 Download: https://github.com/Abderrahim-Allaoui/naghma/releases/latest
-Pro ($6): https://gumroad.com/l/naghma-pro
+Price: **$0 — everything included, no key, no ads**
 
 ---
 
@@ -28,7 +28,7 @@ The clip is already cut with burned-in captions — for voice-over, match these 
 | 6.5-11 s | log running (sped up) | "it finds, downloads, tags, embeds the cover" |
 | 11-14 s | file lands in the output folder | "file lands as Artist - Title.mp3" |
 | 14-15.3 s | Sites tab | "1,750 sites, not just YouTube" |
-| 15.3-18.5 s | outro card | "free. Pro is $6 if you want batch + 4K" |
+| 15.3-18.5 s | outro card | "free for Windows — batch, playlists, 4K, all of it" |
 
 **Caption:**
 > Naghma — download, tag and organize your music library. Free for Windows, link in bio.
@@ -37,7 +37,7 @@ The clip is already cut with burned-in captions — for voice-over, match these 
 **Darija version (this is the differentiator — nobody covers it in Arabic):**
 > واش عندك 4000 ملف mp3 بلا tags ولا covers؟ هاد الأبليكاسيون كتنقي ليك المكتبة.
 > كتلصق سميّة الأغنية، كتحمّل، كتكتب الـtags، كتحط الغلاف، وكتنظم كلشي فـ Artist/Album.
-> مجانية، و Pro بـ6 دولار. الرابط فالبيو.
+> مجانية 100% — بلا مفتاح، بلا إعلانات. الرابط فالبيو.
 
 ---
 
@@ -64,10 +64,9 @@ most want you to be active before you link anything.
 > - English / العربية (full RTL) / Français
 > - single portable .exe, no installer, no admin
 >
-> It's MIT and free for single downloads. Batch queue, playlists, 4K and auto-organising
-> are behind a $6 one-time licence (offline key, no account, no subscription) — that's the
-> whole business model, and yes the paywall is client-side and trivially bypassable; I'd
-> rather ship honest software than a DRM maze.
+> It's MIT and completely free — batch queue, playlists, 4K and auto-organising are
+> included, not paywalled. No key, no account, no ads, no telemetry. The whole business
+> model is "there is no business model": I'd rather ship honest software than a DRM maze.
 >
 > Windows only for now. Happy to answer anything about the yt-dlp plumbing.
 
@@ -90,10 +89,8 @@ most want you to be active before you link anything.
 >
 > 1,750+ sites via yt-dlp, five formats (MP3, M4A, OPUS, FLAC, MP4 up to 4K), English,
 > Arabic (RTL) and French. One portable .exe — no installer, no admin, no account, no
-> telemetry.
->
-> Free for single downloads. Pro is $6 once, for batch queues, playlists, 4K and
-> auto-organising. Offline licence key, no subscription.
+> telemetry, no key. Everything is included: batch queues, playlists, 4K and
+> auto-organising, free forever.
 
 **First comment:**
 
@@ -120,8 +117,7 @@ most want you to be active before you link anything.
 
 > 4/ English, العربية (full RTL), Français. One portable .exe. No installer, no account, no telemetry.
 
-> 5/ Free for single downloads. Pro is $6 once — batch, playlists, 4K, auto-organising.
->    Offline key, works forever.
+> 5/ Completely free — batch, playlists, 4K, auto-organising, all of it. No key, no account.
 >    → github.com/Abderrahim-Allaoui/naghma
 
 ---

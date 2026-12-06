@@ -1,18 +1,18 @@
 # Naghma on Android
 
 The phone app lives in `android/`. Same engine as the desktop build (yt-dlp + ffmpeg),
-same licence key, different packaging.
+different packaging. 100% free, no key, no ads — same as Windows since v0.1.3.
 
 ## What it does today
 
 | | |
 |---|---|
-| Input | one link or one song name per line (Pro: many) |
-| Formats | MP3, M4A, OPUS, FLAC, MP4 |
+| Input | one link or many lines per run (batch) |
+| Formats | MP3, M4A, OPUS, FLAC, MP4 (up to 4K) |
 | Output | `Music/Naghma/` in the public library (MediaStore), so any player sees it |
-| Pro | batch queue, FLAC, 4K video, no ads |
-| Ads | one rewarded ad = 24 h of Pro |
-| Key | the **same** `NAGHMA-…` key as the Windows app, verified offline (ECDSA P-256) |
+| Extras | batch queue, playlists, auto-organize, duplicate detection |
+| Ads | none |
+| Key | none |
 | Languages | English, العربية (RTL), Français |
 
 ## Play Store: not for this app
@@ -32,38 +32,22 @@ A downloader cannot be listed, whatever the store description says. Two honest r
    M3U. No downloading, so Play accepts it. Needs a Play account ($25), ID verification,
    and a closed test with 12 testers for 14 days before production.
 
-## Ads
+## Ads: removed
 
-AdMob, two units:
-
-1. **Banner** at the bottom of the screen — shows only in Free, removed when Pro is active (bought key or 24h rewarded ad).
-2. **Rewarded** ("Watch an ad — 24h Pro") — grants 24 hours of Pro.
-
-The build uses Google's **test** ad units so it works without an AdMob account:
-
-| Unit | Test ID |
-|---|---|
-| App ID | `ca-app-pub-3940256099942544~3347511713` |
-| Banner | `ca-app-pub-3940256099942544/6300978111` |
-| Rewarded | `ca-app-pub-3940256099942544/5224354917` |
-
-To go live, create an AdMob account, add `app.naghma.mobile`, create a Banner + a Rewarded unit, then swap the IDs in:
-
-- `AndroidManifest.xml` → `com.google.android.gms.ads.APPLICATION_ID`
-- `activity_main.xml` → `ads:adUnitId` on the `AdView`
-- `MainActivity.java` → `AD_UNIT` constant
-
-AdMob pays out from $100/month to a bank account or Payoneer. Rewarded ads on a sideloaded APK are allowed; just keep ads off the download flow itself (banner only, no forced clicks).
-
+The app shipped with AdMob (banner + rewarded) until v0.1.2. Everything is free now,
+so the whole ads stack is gone: no `play-services-ads` dependency, no `APPLICATION_ID`
+meta-data, no `AdView`. Do not re-add it before reading Play's sideload ad policy again.
 
 ## Build
 
 ```powershell
 cd android
-$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+$env:JAVA_HOME = "C:\Users\abder\.jdks\jbr-17.0.14"   # or your Android Studio jbr
 .\gradlew.bat :app:assembleDebug
 # -> app\build\outputs\apk\debug\app-debug.apk
 ```
+
+`local.properties` must point at the SDK (`sdk.dir=C\:\\Users\\abder\\AppData\\Local\\Android\\Sdk`).
 
 Install on a connected phone or the `Pixel_7` emulator:
 
@@ -71,7 +55,7 @@ Install on a connected phone or the `Pixel_7` emulator:
 & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
-Release build (needs a keystore, keep it next to the desktop signing key in `E:\Backups\Naghma`):
+Release build (needs a keystore, keep it with the backups):
 
 ```powershell
 keytool -genkeypair -v -keystore naghma-android.jks -alias naghma -keyalg RSA -keysize 4096 -validity 10000
@@ -84,6 +68,5 @@ keytool -genkeypair -v -keystore naghma-android.jks -alias naghma -keyalg RSA -k
 android/app/src/main/java/app/naghma/mobile/
   App.java           engine bootstrap (yt-dlp + ffmpeg extract on first run)
   Engine.java        download loop, options, MediaStore publish
-  Pro.java           key verification + rewarded-ad state
-  MainActivity.java  UI, ads, gating
+  MainActivity.java  UI
 ```

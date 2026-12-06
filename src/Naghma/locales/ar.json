@@ -51,26 +51,12 @@
   "err.engine": "المحرك غير جاهز. تحقق من الاتصال وحاول مرة أخرى.",
   "err.title": "نغمة",
 
-  "pro.title": "نغمة Pro",
-  "pro.body": "يفتح Pro: قائمة انتظار متعددة، قوائم التشغيل والألبومات، فيديو 1080p/4K، ترتيب تلقائي Artist/Album، وكشف المكرر.\n\nدفعة واحدة. يعمل دون إنترنت. مدى الحياة.",
-  "pro.button": "فتح Pro — 6$",
-  "pro.later": "ليس الآن",
-  "pro.locked": "Pro",
-  "pro.thanks": "شكراً لك! تم تفعيل نغمة Pro.",
-
-  "ads.body": "نغمة Pro: قائمة انتظار، قوائم تشغيل، فيديو 4K، بدون إعلانات — 6$ دفعة واحدة.",
-  "ads.cta": "احصل على Pro →",
-
   "set.language": "اللغة",
-  "set.organize": "ترتيب Artist/Album/01 - Title (Pro)",
+  "set.organize": "ترتيب Artist/Album/01 - Title",
   "set.dedupe": "تخطي الملفات الموجودة",
   "set.theme": "الوضع الداكن",
-  "set.license": "مفتاح الترخيص",
-  "set.activate": "تفعيل",
   "set.about": "حول",
   "set.about.body": "نغمة {0}\nنسخة محمولة — بدون تثبيت.\n\nالمحرك: yt-dlp + FFmpeg محلياً.\nنغمة لا تستضيف أو توزع أي محتوى.",
-  "set.activated": "تم التفعيل لـ {0}",
-  "set.badkey": "المفتاح غير صالح.",
 
   "dlg.folder": "اختر مجلد الحفظ",
   "dlg.on": "مفعّل",

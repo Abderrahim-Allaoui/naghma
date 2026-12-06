@@ -51,26 +51,12 @@
   "err.engine": "Le moteur n'est pas prêt. Vérifie la connexion.",
   "err.title": "Naghma",
 
-  "pro.title": "Naghma Pro",
-  "pro.body": "Pro débloque : file d'attente multiple, playlists et albums, vidéo 1080p/4K, rangement Artist/Album et détection des doublons.\n\nUn seul paiement. Hors ligne. À vie.",
-  "pro.button": "Débloquer Pro — 6 $",
-  "pro.later": "Plus tard",
-  "pro.locked": "Pro",
-  "pro.thanks": "Merci ! Naghma Pro est activé.",
-
-  "ads.body": "Naghma Pro : file d'attente, listes, 4K, sans pub — 6 $ une fois.",
-  "ads.cta": "Obtenir Pro →",
-
   "set.language": "Langue",
-  "set.organize": "Ranger en Artist/Album/01 - Title (Pro)",
+  "set.organize": "Ranger en Artist/Album/01 - Title",
   "set.dedupe": "Ignorer les fichiers déjà présents",
   "set.theme": "Thème sombre",
-  "set.license": "Clé de licence",
-  "set.activate": "Activer",
   "set.about": "À propos",
   "set.about.body": "Naghma {0}\nVersion portable — sans installation.\n\nMoteur : yt-dlp + FFmpeg en local.\nNaghma n'héberge aucun contenu.",
-  "set.activated": "Pro activé pour {0}",
-  "set.badkey": "Clé invalide.",
 
   "dlg.folder": "Choisir le dossier de sortie",
   "dlg.on": "activé",

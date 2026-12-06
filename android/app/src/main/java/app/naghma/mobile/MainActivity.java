@@ -1,28 +1,15 @@
 package app.naghma.mobile;
 
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
 import android.widget.ArrayAdapter;
-import android.widget.EditText;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.gms.ads.AdError;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.FullScreenContentCallback;
-import com.google.android.gms.ads.LoadAdError;
-import com.google.android.gms.ads.MobileAds;
-import com.google.android.gms.ads.rewarded.RewardedAd;
-import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
@@ -33,35 +20,26 @@ import java.util.List;
 
 public class MainActivity extends AppCompatActivity implements Engine.Listener {
 
-    private static final String AD_UNIT = "ca-app-pub-3940256099942544/5224354917"; // Google test unit
-    private static final String BUY_URL = "https://gumroad.com/l/naghma-pro";
     private static final int MAX_LOG_LINES = 400;
 
     private final String[] formats = {
             "Audio — MP3 (best)",
             "Audio — M4A",
             "Audio — OPUS",
-            "Audio — FLAC (Pro)",
-            "Video — MP4 (Pro 4K)"
+            "Audio — FLAC (lossless)",
+            "Video — MP4 4K"
     };
 
     private TextInputEditText input;
     private MaterialAutoCompleteTextView format;
     private MaterialButton download, stop;
     private LinearProgressIndicator progress;
-    private TextView status, log, proSub;
-    private View proActions, keyRow;
-    private EditText key;
-    private MaterialButton watchAd, buy, saveKey;
+    private TextView status, log;
 
     private Engine engine;
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final StringBuilder logBuffer = new StringBuilder();
     private int logLines;
-
-    private RewardedAd rewarded;
-    private boolean loadingAd;
-    private AdView adView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,13 +53,6 @@ public class MainActivity extends AppCompatActivity implements Engine.Listener {
         progress = findViewById(R.id.progress);
         status = findViewById(R.id.status);
         log = findViewById(R.id.log);
-        proSub = findViewById(R.id.proSub);
-        proActions = findViewById(R.id.proActions);
-        keyRow = findViewById(R.id.keyRow);
-        key = findViewById(R.id.key);
-        watchAd = findViewById(R.id.watchAd);
-        buy = findViewById(R.id.buy);
-        saveKey = findViewById(R.id.saveKey);
 
         format.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, formats));
         format.setText(formats[0], false);
@@ -94,21 +65,6 @@ public class MainActivity extends AppCompatActivity implements Engine.Listener {
             stop.setEnabled(false);
             setStatus(getString(R.string.stop) + "…");
         });
-
-        watchAd.setOnClickListener(v -> showRewardAd());
-        buy.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(BUY_URL))));
-        saveKey.setOnClickListener(v -> saveKey());
-        proSub.setOnClickListener(v -> keyRow.setVisibility(
-                keyRow.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));
-
-        MobileAds.initialize(this, s -> loadRewardAd());
-        refreshPro();
-
-        adView = findViewById(R.id.adView);
-        if (!Pro.isPro(this)) {
-            adView.setVisibility(View.VISIBLE);
-            adView.loadAd(new AdRequest.Builder().build());
-        }
 
         if (savedInstanceState != null) {
             String saved = savedInstanceState.getString("log");
@@ -142,13 +98,6 @@ public class MainActivity extends AppCompatActivity implements Engine.Listener {
         if (targets.isEmpty()) return;
 
         int fmt = indexOf(format.getText().toString());
-        boolean pro = Pro.isPro(this);
-
-        if (!pro && (targets.size() > 1 || fmt >= 3)) {
-            askPro();
-            return;
-        }
-        if (!pro && fmt > 3) fmt = 4;
 
         clearLog();
         progress.setIndeterminate(false);
@@ -157,7 +106,7 @@ public class MainActivity extends AppCompatActivity implements Engine.Listener {
         stop.setEnabled(true);
         setStatus(getString(R.string.preparing));
 
-        engine.run(targets, fmt, pro, this);
+        engine.run(targets, fmt, true, this);
     }
 
     private int indexOf(String label) {
@@ -188,101 +137,6 @@ public class MainActivity extends AppCompatActivity implements Engine.Listener {
         progress.setProgress(100);
         setStatus(getString(R.string.done, ok + " ok · " + failed + " failed"));
         ui.postDelayed(() -> progress.setProgress(0), 1200);
-    }
-
-    // ----------------------------------------------------------------------- ads
-
-    private void loadRewardAd() {
-        if (rewarded != null || loadingAd) return;
-        loadingAd = true;
-        RewardedAd.load(this, AD_UNIT, new AdRequest.Builder().build(),
-                new RewardedAdLoadCallback() {
-                    @Override
-                    public void onAdLoaded(@NonNull RewardedAd ad) {
-                        loadingAd = false;
-                        rewarded = ad;
-                    }
-
-                    @Override
-                    public void onAdFailedToLoad(@NonNull LoadAdError error) {
-                        loadingAd = false;
-                        rewarded = null;
-                    }
-                });
-    }
-
-    private void showRewardAd() {
-        if (rewarded == null) {
-            loadRewardAd();
-            Toast.makeText(this, R.string.pro_reward_failed, Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        rewarded.setFullScreenContentCallback(new FullScreenContentCallback() {
-            @Override
-            public void onAdDismissedFullScreenContent() {
-                rewarded = null;
-                loadRewardAd();
-            }
-
-            @Override
-            public void onAdFailedToShowFullScreenContent(@NonNull AdError error) {
-                rewarded = null;
-                loadRewardAd();
-            }
-        });
-
-        rewarded.show(this, reward -> {
-            Pro.grantReward(MainActivity.this, 24);
-            refreshPro();
-            Toast.makeText(MainActivity.this, R.string.pro_reward_ok, Toast.LENGTH_LONG).show();
-        });
-    }
-
-    // ----------------------------------------------------------------------- pro
-
-    private void refreshPro() {
-        boolean pro = Pro.isPro(this);
-        String mail = Pro.email(this);
-
-        if (Pro.hasKey(this)) {
-            proSub.setText(getString(R.string.pro_active) + " · " + mail);
-        } else if (pro) {
-            proSub.setText(getString(R.string.pro_active) + " · " + Pro.rewardHoursLeft(this) + "h");
-        } else {
-            proSub.setText(getString(R.string.pro_sub));
-        }
-
-        proActions.setVisibility(pro ? View.GONE : View.VISIBLE);
-        if (pro) keyRow.setVisibility(View.GONE);
-
-        adView.setVisibility(pro ? View.GONE : View.VISIBLE);
-        if (!pro) adView.loadAd(new AdRequest.Builder().build());
-    }
-
-    private void saveKey() {
-        String value = key.getText().toString().trim();
-        if (value.isEmpty()) return;
-        String mail = Pro.verify(value);
-        if (mail.isEmpty()) {
-            Toast.makeText(this, R.string.pro_key_bad, Toast.LENGTH_LONG).show();
-            return;
-        }
-        Pro.saveKey(this, value);
-        key.setText("");
-        refreshPro();
-        Toast.makeText(this, getString(R.string.pro_key_ok, mail), Toast.LENGTH_LONG).show();
-    }
-
-    private void askPro() {
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.pro_needs)
-                .setMessage(R.string.pro_needs_body)
-                .setPositiveButton(R.string.pro_watch, (d, w) -> showRewardAd())
-                .setNeutralButton(R.string.pro_buy, (d, w) ->
-                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(BUY_URL))))
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
     }
 
     // ----------------------------------------------------------------------- ui

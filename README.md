@@ -27,32 +27,28 @@ Because most of them stop at "download". Naghma is a **library tool**:
 | **Formats** | MP3 · M4A · OPUS · FLAC · MP4 |
 | **Tags** | artist, title, album, year, track number — written to the file |
 | **Cover art** | embedded automatically (mp3/m4a/flac) |
-| **Naming** | `Artist - Title.mp3` by default, `Artist/Album/01 - Title.mp3` in Pro |
+| **Naming** | `Artist - Title.mp3` by default, `Artist/Album/01 - Title.mp3` when auto-organize is on |
 | **Languages** | English · العربية · Français (auto-detected, RTL for Arabic) |
 | **Portable** | single `.exe`, no installer, no admin rights |
 
 ---
 
-## Free vs Pro
+## Everything is included — $0
 
-| Feature | Free | Pro ($6, one-time) |
-|---|:--:|:--:|
-| Download from 1,750+ sites | ✅ | ✅ |
-| MP3 / M4A / OPUS / FLAC | ✅ | ✅ |
-| MP4 up to 720p | ✅ | ✅ |
-| Tags + embedded cover | ✅ | ✅ |
-| Single downloads | ✅ | ✅ |
-| **Batch queue (unlimited)** | – | ✅ |
-| **Playlist / album / channel** | – | ✅ |
-| **MP4 1080p / 4K / HDR** | – | ✅ |
-| **Auto-organize `Artist/Album/01 - Title`** | – | ✅ |
-| **Duplicate detection** | – | ✅ |
-| **Export library to phone (M3U)** | – | ✅ |
-| Priority support | – | ✅ |
+Every feature is in the download. No key, no account, no ads, no subscription.
 
-No subscription. One key, works offline, valid forever.
+| | |
+|---|---|
+| Download from 1,750+ sites | ✅ |
+| MP3 / M4A / OPUS / FLAC · MP4 up to 4K | ✅ |
+| Batch queue (unlimited) | ✅ |
+| Playlist / album / channel | ✅ |
+| Auto-organize `Artist/Album/01 - Title` | ✅ |
+| Duplicate detection | ✅ |
+| Export library to phone (M3U) | ✅ |
+| Tags + embedded cover art | ✅ |
 
-**[Get Pro — $6](https://abderrahim-allaoui.github.io/naghma/#pricing)** · [What Pro adds](https://abderrahim-allaoui.github.io/naghma/#pricing)
+**[Download Naghma](../../releases/latest)** · [Website](https://abderrahim-allaoui.github.io/naghma/)
 
 ---
 
@@ -141,5 +137,4 @@ Bug reports and PRs are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 ## License
 
-The free core is **MIT** — see [LICENSE](LICENSE).
-Pro modules are closed source and shipped as signed releases.
+**MIT** — see [LICENSE](LICENSE).
