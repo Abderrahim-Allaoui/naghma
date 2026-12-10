@@ -37,6 +37,9 @@ Because most of them stop at "download". Naghma is a **library tool**:
 
 Every feature is in the download. No key, no account, no ads, no subscription.
 
+**Windows:** [`Naghma-win-x64.zip`](https://github.com/Abderrahim-Allaoui/naghma/releases/latest) — portable `.exe`, no installer.
+**Android:** [`Naghma-0.1.3-android.apk`](https://github.com/Abderrahim-Allaoui/naghma/releases/download/v0.1.3/Naghma-0.1.3-android.apk) — Android 8+, sideload the APK, no Play Store. Details in [`docs/MOBILE.md`](docs/MOBILE.md).
+
 | | |
 |---|---|
 | Download from 1,750+ sites | ✅ |

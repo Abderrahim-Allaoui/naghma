@@ -22,6 +22,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 - README: "Free vs Pro" table replaced by the full included feature list; license
   section states MIT.
 - Demo cards / cover copy: no more price mention.
+- The Android APK ships on the GitHub release (`Naghma-0.1.3-android.apk`), with a
+  download button on the landing page and an iPhone answer in the FAQ.
 
 ### Removed
 - Gumroad product `gumroad.com/l/naghma-pro` is unpublished; no sales channel needed.
